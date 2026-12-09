@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.idea/
+
+# Large raw/tiled planetary data (keep dataset_card.json)
+data/*
+!data/processed/
+data/processed/*
+!data/processed/dataset_card.json
+
+# Large model checkpoints (keep figures, curves, and metric summaries)
+*.pt

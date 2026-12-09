@@ -1,0 +1,52 @@
+project:
+  name: lunar-crater-seg
+  moon_radius_m: 1737400.0
+  seeds: [42, 1337, 2026]
+
+data:
+  robbins_zip_url: "https://astrogeology.usgs.gov/ckan/dataset/f89f5478-b69a-486c-b9b5-30d7b0c5ad2b/resource/c4f25cc2-4f8a-4207-a845-5e176da3ac5a/download/lunar_crater_database_robbins_2018"
+  robbins_csv: "data/raw/lunar_crater_database_robbins_2018_bundle/data/lunar_crater_database_robbins_2018.csv"
+  wac_vsicurl_url: "/vsicurl/https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Lunar_LRO_LROC-WAC_Mosaic_global_100m_June2013.tif"
+  wac_official_url: "https://planetarymaps.usgs.gov/mosaic/Lunar_LRO_LROC-WAC_Mosaic_global_100m_June2013.tif"
+  regions_dir: "data/raw/regions"
+  processed_dir: "data/processed"
+  min_crater_diam_km: 1.0
+  max_crater_diam_km: 50.0  # exclude giant basins larger than a 256px (25.6km) tile x2
+  rim_width_px: 2
+  tile_size: 256
+  train_stride: 192
+  eval_stride: 256
+  min_valid_fraction: 0.98
+
+regions:
+  # 6 train, 3 val, 3 test regions (each 6 deg lat x 15 deg lon), separated by >=10 deg lon or >=13 deg lat
+  - {name: "train_mare_nw",   split: "train", terrain: "mare",     lat_min: 16.0,  lat_max: 22.0,  lon_min: -55.0,  lon_max: -40.0}
+  - {name: "train_mare_eq_e", split: "train", terrain: "mare",     lat_min: -3.0,  lat_max: 3.0,   lon_min: 20.0,   lon_max: 35.0}
+  - {name: "train_mixed_s",   split: "train", terrain: "mixed",    lat_min: -22.0, lat_max: -16.0, lon_min: -40.0,  lon_max: -25.0}
+  - {name: "train_mixed_ne",  split: "train", terrain: "highland", lat_min: 16.0,  lat_max: 22.0,  lon_min: 105.0,  lon_max: 120.0}
+  - {name: "train_high_se",   split: "train", terrain: "highland", lat_min: -22.0, lat_max: -16.0, lon_min: 105.0,  lon_max: 120.0}
+  - {name: "train_high_sw",   split: "train", terrain: "highland", lat_min: -22.0, lat_max: -16.0, lon_min: -145.0, lon_max: -130.0}
+  - {name: "val_mare_eq_w",   split: "val",   terrain: "mare",     lat_min: -3.0,  lat_max: 3.0,   lon_min: -40.0,  lon_max: -25.0}
+  - {name: "val_mare_n",      split: "val",   terrain: "mare",     lat_min: 16.0,  lat_max: 22.0,  lon_min: 15.0,   lon_max: 30.0}
+  - {name: "val_high_eq_far", split: "val",   terrain: "highland", lat_min: -3.0,  lat_max: 3.0,   lon_min: 140.0,  lon_max: 155.0}
+  - {name: "test_mare_oc",    split: "test",  terrain: "mare",     lat_min: -3.0,  lat_max: 3.0,   lon_min: -65.0,  lon_max: -50.0}
+  - {name: "test_mixed_se",   split: "test",  terrain: "mixed",    lat_min: -22.0, lat_max: -16.0, lon_min: 25.0,   lon_max: 40.0}
+  - {name: "test_high_nw",    split: "test",  terrain: "highland", lat_min: 16.0,  lat_max: 22.0,  lon_min: -145.0, lon_max: -130.0}
+
+training:
+  batch_size: 8
+  epochs: 20
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  num_workers: 0
+  amp: false  # GTX 1650 (TU117) has no Tensor Cores; fp32 is 4.5x faster and avoids fp16 NaNs
+  bce_weight: 0.5
+  dice_weight: 0.5
+  rim_loss_weight: 0.5
+  pretrained_encoder: true
+
+evaluation:
+  pixel_threshold: 0.5
+  object_iou_threshold: 0.3
+  min_object_area_px: 20
+  diameter_bins_km: [1.0, 2.0, 5.0, 15.0, 100.0]

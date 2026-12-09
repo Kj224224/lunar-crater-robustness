@@ -1,0 +1,26 @@
+{
+  "test": {
+    "n_tiles": 357,
+    "n_regions": 3,
+    "mean_crater_pixel_frac": 0.1762922270959165,
+    "mean_rim_pixel_frac": 0.02835895100227591,
+    "tiles_with_zero_craters": 15,
+    "total_craters_centered": 5117
+  },
+  "train": {
+    "n_tiles": 1242,
+    "n_regions": 6,
+    "mean_crater_pixel_frac": 0.23714805762740918,
+    "mean_rim_pixel_frac": 0.0329405067431562,
+    "tiles_with_zero_craters": 65,
+    "total_craters_centered": 20266
+  },
+  "val": {
+    "n_tiles": 357,
+    "n_regions": 3,
+    "mean_crater_pixel_frac": 0.16854687431613272,
+    "mean_rim_pixel_frac": 0.027431242272299546,
+    "tiles_with_zero_craters": 31,
+    "total_craters_centered": 5340
+  }
+}

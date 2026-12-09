@@ -1,0 +1,60 @@
+{
+  "params": {
+    "clahe_clip": 2.5,
+    "bg_sigma": 18.0,
+    "hough_param1_small": 75,
+    "hough_param2_small": 18,
+    "hough_param1_large": 65,
+    "hough_param2_large": 22,
+    "dipole_thr": 0.55,
+    "nms_dist_frac": 0.65,
+    "min_area_px": 20
+  },
+  "val_metrics": {
+    "pixel_iou": 0.36619052600389573,
+    "pixel_dice": 0.5360753409335991,
+    "pixel_precision": 0.44319260838569524,
+    "pixel_recall": 0.6782127625474766,
+    "obj_precision": 0.18810481678787852,
+    "obj_recall": 0.32397003745257685,
+    "obj_f1": 0.23801334060858456,
+    "obj_f1_iou05": 0.12767420598673745,
+    "obj_tp": 1730,
+    "obj_fp": 7467,
+    "obj_fn": 3610,
+    "diameter_bins": {
+      "1-2 km": {
+        "tp": 1019,
+        "fp": 2625,
+        "fn": 2788,
+        "precision": 0.27963776070175733,
+        "recall": 0.2676648279478128,
+        "f1": 0.27352032784288816
+      },
+      "2-5 km": {
+        "tp": 599,
+        "fp": 4334,
+        "fn": 675,
+        "precision": 0.1214271234540413,
+        "recall": 0.4701726844547083,
+        "f1": 0.1930078910497768
+      },
+      "5-15 km": {
+        "tp": 112,
+        "fp": 462,
+        "fn": 111,
+        "precision": 0.19512195121611287,
+        "recall": 0.5022421524438456,
+        "f1": 0.28105394828391916
+      },
+      "15+ km": {
+        "tp": 0,
+        "fp": 46,
+        "fn": 36,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  }
+}
